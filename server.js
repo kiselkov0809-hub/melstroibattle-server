@@ -152,6 +152,7 @@ function handleMessage(ws, data) {
             setTimeout(() => { me.snowCooldown = false; }, 2000);
             
             ws.send(JSON.stringify({ type: 'attack_result', dmg: dmg, targetHP: opponent.currentHP, isUlt: false, log: '⚪️ Снежок попал!' }));
+            opponentWs.send(JSON.stringify({ type: 'opponent_snow_attack' }));
             opponentWs.send(JSON.stringify({ type: 'get_hit', dmg: dmg, myHP: opponent.currentHP, isUlt: false, log: '⚪️ В вас попал снежок!' }));
             
             if (opponent.currentHP <= 0) {
